@@ -1,0 +1,27 @@
+{
+  "name": "crown-tint",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coronaanthony/crown-tint.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/coronaanthony/crown-tint/issues"
+  },
+  "homepage": "https://github.com/coronaanthony/crown-tint#readme",
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
