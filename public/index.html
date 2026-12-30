@@ -1,16 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crown Window Tinting</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Crown Window Tint &amp; Vinyl · Gilberts, IL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#" class="brand">
+          <img src="img/hero.webp" alt="" width="32" height="32">
+          <strong>Crown Window Tint &amp; Vinyl</strong>
+        </a></li>
+      </ul>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#build">Build your tint</a></li>
+        <li><a href="#book">Book</a></li>
+        <li class="nav-phone"><a href="tel:+12242907857">(224) 290-7857</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <p class="kicker">Elevate your ride</p>
+        <h1>Window tint &amp; vinyl in Gilberts, IL</h1>
+        <p class="ctas">
+          <a href="sms:+12242907857" role="button">Text us for a free quote</a>
+          <a href="tel:+12242907857" role="button" class="ghost">Call the shop</a>
+        </p>
+        <ul class="chips">
+          <li>10 years in business</li>
+          <li>Free quotes</li>
+          <li>Ceramic film available</li>
+        </ul>
+      </div>
+      <img class="hero-logo" src="img/hero.webp" alt="Crown Window Tint logo" width="600" height="600">
+    </div>
+  </header>
+
   <main>
-    <h1>Crown Window Tinting is coming soon</h1>
-    <p id="msg">Asking the backend…</p>
+    <section id="services"><h2>Services</h2><div id="service-list" class="grid-auto"></div></section>
+    <section id="gallery"><h2>Our work</h2><div id="photo-grid" class="grid-auto"></div></section>
+    <section id="build"><h2>Build your tint</h2><!-- Unit 2 --></section>
+    <section id="book"><h2>Request an appointment</h2><!-- Unit 3 --></section>
+    <section id="visit">
+      <h2>Visit us</h2>
+      <p>17 Galligan Rd, Gilberts, IL 60136<br>TODO hours</p>
+      <p><a href="https://maps.app.goo.gl/LeXe6xrY13zTAxmf6">Get directions</a></p>
+    </section>
   </main>
+
+  <footer>
+    <small>© 2027 Crown Window Tint &amp; Vinyl ·
+      <a href="tel:+12242907857">(224) 290-7857</a> ·
+      <a href="https://www.instagram.com/crown_windowtint">@crown_windowtint</a>
+    </small>
+  </footer>
+
+  <div class="callbar">
+    <a href="tel:+12242907857" role="button" class="ghost">Call</a>
+    <a href="sms:+12242907857" role="button">Text for a quote</a>
+  </div>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

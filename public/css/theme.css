@@ -1,0 +1,133 @@
+/* Crown Window Tint & Vinyl — chrome on charcoal. Loaded after Pico, so these win. */
+:root:not([data-theme]), :root[data-theme] {
+  --pico-background-color: #0f1114;   /* page */
+  --pico-card-background-color: #1b1e23;
+  --pico-card-sectioning-background-color: #1b1e23;
+  --pico-muted-border-color: #2c3138;
+  --pico-color: #d9dde2;              /* body text */
+  --pico-muted-color: #9aa1aa;        /* small text */
+  --pico-h1-color: #eef0f3;
+  --pico-h2-color: #eef0f3;
+  --pico-h3-color: #eef0f3;
+
+  --pico-primary: #c8cdd4;                    /* links */
+  --pico-primary-hover: #eef0f3;
+  --pico-primary-background: #c8cdd4;         /* buttons */
+  --pico-primary-hover-background: #eef0f3;
+  --pico-primary-inverse: #0f1114;            /* text on buttons */
+  --pico-primary-underline: rgba(200, 205, 212, .4);
+  --pico-primary-focus: rgba(200, 205, 212, .35);
+}
+
+/* ---------- Type ---------- */
+h1, h2, h3, nav strong { font-family: "Saira", system-ui, sans-serif; letter-spacing: .01em; }
+
+/* ---------- Layout helpers ---------- */
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.grid-auto img { width: 100%; height: auto; border-radius: .5rem; }
+main > section + section { border-top: 1px solid #2c3138; padding-top: 2rem; }   /* steel lines between sections */
+
+/* ---------- Page background + room for the phone call bar ---------- */
+body { background: radial-gradient(ellipse 80% 45% at 50% 0%, #22262c 0%, #0f1114 70%) no-repeat; padding-bottom: 4.5rem; }
+
+/* ---------- Nav ---------- */
+nav a, nav strong { white-space: nowrap; }
+nav a:not([role="button"]) { color: #9aa1aa; }
+nav a:not([role="button"]):hover { color: #eef0f3; }
+nav .brand { display: flex; align-items: center; gap: .6rem; color: #eef0f3; text-decoration: none; }
+nav .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+nav .nav-phone a { color: #eef0f3; }
+
+/* ---------- Hero ---------- */
+body > header { padding-bottom: 2rem; }
+.hero { display: grid; gap: 1.5rem; align-items: center; }
+.hero h1 { margin-bottom: 1.25rem; line-height: 1.08; }
+.hero-logo { display: none; }                       /* phones: logo lives in the nav */
+.kicker { margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .25em; font-size: .8rem; color: #9aa1aa; }
+
+.ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+[role="button"].ghost { background: transparent; color: #c8cdd4; border: 1px solid #c8cdd4; }
+[role="button"].ghost:hover { background: #eef0f3; color: #0f1114; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.chips li { list-style: none; margin: 0; padding: .3rem .75rem; border: 1px solid #2c3138; border-radius: 999px; font-size: .85rem; color: #c8cdd4; }
+.chips li::before { content: "✓ "; }
+
+/* ---------- Sticky Call / Text bar (phones) ---------- */
+.callbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+  padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
+  background: #15181c; border-top: 1px solid #2c3138;
+}
+.callbar [role="button"] { margin: 0; padding: .65rem; text-align: center; }
+
+/* ---------- Service cards: closed by default, open on hover (mouse) or tap (phone) ---------- */
+#service-list { align-items: start; }               /* stop stretching */
+#service-list article {
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+#service-list h3 { margin-bottom: 0; display: flex; justify-content: space-between; gap: 1rem; }
+#service-list h3::after { content: "+"; color: #9aa1aa; transition: transform .2s ease; }
+#service-list .more {
+  max-height: 0; overflow: hidden; opacity: 0;
+  transition: max-height .35s ease, opacity .25s ease;
+}
+#service-list .more p:first-child { margin-top: 1rem; }
+.tap-hint { color: #9aa1aa; }
+
+/* open: tapped (.open) or keyboard-focused */
+#service-list article.open,
+#service-list article:focus-visible { background-color: #23272d; border-color: #3a4048; }
+#service-list article.open .more,
+#service-list article:focus-visible .more { max-height: 40rem; opacity: 1; }
+#service-list article.open h3::after,
+#service-list article:focus-visible h3::after { transform: rotate(45deg); }
+
+/* hover only on devices that really hover (not phones) */
+@media (hover: hover) {
+  #service-list article:hover { transform: scale(1.03); background-color: #23272d; border-color: #3a4048; }
+  #service-list article:hover .more { max-height: 40rem; opacity: 1; }
+  #service-list article:hover h3::after { transform: rotate(45deg); }
+  .tap-hint { display: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  .ctas [role="button"] { flex: 1 1 100%; text-align: center; }   /* full-width hero buttons */
+  nav .nav-phone { display: none; }                                  /* the call bar replaces it */
+}
+@media (max-width: 600px) {
+  body > header nav { flex-wrap: wrap; row-gap: .25rem; }
+  body > header nav ul:last-child { width: 100%; justify-content: space-between; }
+  body > header nav ul:last-child a { font-size: .95rem; }
+  body > header nav li { padding-block: .4rem; }
+}
+
+/* ---------- Laptops ---------- */
+@media (min-width: 768px) {
+  .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .hero-logo {
+    display: block; width: 100%; max-width: 420px; justify-self: end;
+    -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent);
+            mask-image: radial-gradient(closest-side, #000 65%, transparent);
+  }
+  .callbar { display: none; }
+  body { padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #service-list article, #service-list .more, #service-list h3::after { transition: none; }
+}
+
+/* tighten the hero */
+.hero h1 { margin-top: 0; }                              /* remove Pico's big gap above the headline */
+nav a.brand, nav a.brand strong { color: #eef0f3; }      /* shop name bright, not dimmed like links */
+
+@media (max-width: 767px) {
+  .chips { gap: .4rem; }
+  .chips li { font-size: .78rem; padding: .25rem .6rem; } /* all three fit on one row on most phones */
+  .hero h1 { font-size: 2rem; }                           /* a bit smaller so it's 2 lines, not 3 */
+}
